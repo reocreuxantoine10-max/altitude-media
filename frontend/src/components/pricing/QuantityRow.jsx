@@ -17,7 +17,7 @@ export default function QuantityRow({ title, description, unit, value, onChange,
           <Plus className="h-4 w-4" strokeWidth={1.5} />
         </button>
       </div>
-      <span className="w-24 text-right text-xs text-foreground/40 tabular-nums">{unit} € / unit</span>
+      <span className="w-24 text-right text-xs text-foreground/40 tabular-nums">{unit} € / unité</span>
     </div>
   </div>;
 }

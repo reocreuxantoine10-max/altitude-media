@@ -3,20 +3,20 @@ import usePageMeta from "@/hooks/usePageMeta";
 
 export default function Legal() {
   const isPrivacy = useLocation().pathname.includes("privacy");
-  const title = isPrivacy ? "Privacy Policy" : "Terms of Use";
+  const title = isPrivacy ? "Politique de confidentialité" : "Conditions d’utilisation";
   usePageMeta(title, `${title} for Altitude Media.`);
 
   const paragraphs = [
     isPrivacy
-      ? "We collect information you submit through project, contact, and career forms solely to respond to your enquiry and manage our relationship with you."
-      : "This website provides general information about Altitude Media, its capabilities and completed work. Content is provided in good faith and may change without notice.",
-    "Information is retained only as long as necessary for its stated purpose and protected using appropriate organisational and technical controls. To request access, correction or deletion, contact contact@altitudemedia.fr.",
-    "By using this website, you agree not to misuse its content, disrupt its operation, or reproduce proprietary project material without written permission.",
+      ? "Nous recueillons les informations transmises via les formulaires de projet, de contact et de candidature uniquement pour répondre à votre demande et assurer le suivi de notre relation."
+      : "Ce site présente Altitude Media, ses compétences et ses réalisations. Les contenus sont publiés de bonne foi et peuvent être modifiés à tout moment.",
+    "Les informations sont conservées uniquement le temps nécessaire à leur traitement et protégées par des mesures adaptées. Pour demander leur accès, leur rectification ou leur suppression, écrivez à contact@altitudemedia.fr.",
+    "En utilisant ce site, vous vous engagez à ne pas détourner ses contenus, perturber son fonctionnement ni reproduire des éléments de projets protégés sans autorisation écrite.",
   ];
 
   return <main className="min-h-screen bg-surface text-foreground">
     <header className="flex flex-col gap-6 p-3">
-      <p className="font-editorial text-xs uppercase">Legal / Updated July 2026</p>
+      <p className="font-editorial text-xs uppercase">Informations légales / Mise à jour : juillet 2026</p>
       <h1 className="max-w-[12ch] font-editorial text-[clamp(3rem,11.5vw,10rem)] font-semibold uppercase leading-[0.82] tracking-[-0.07em]">{title}</h1>
     </header>
 

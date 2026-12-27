@@ -23,7 +23,7 @@ const guideLines = [
 ];
 
 export default function Projects() {
-  usePageMeta("Work", "Brand films, video and photography by Altitude Media.");
+  usePageMeta("Projets", "Films de marque, vidéos et photographies par Altitude Media.");
   const sectionRef = useRef(null);
   const cardsRef = useRef(null);
   const [category, setCategory] = useState("All");
@@ -47,16 +47,16 @@ export default function Projects() {
 
     <motion.header style={{ opacity: headerOpacity }} className="sticky top-0 z-10 flex h-[100svh] items-center justify-center px-3 text-center md:!opacity-100">
       <div className="w-full max-w-5xl max-md:translate-y-[calc(27px-15svh)]">
-        <p className="mb-4 font-editorial text-xs">Selected Work</p>
-        <h1 className="font-editorial text-[clamp(2.1rem,8vw,8rem)] font-semibold uppercase leading-[.82] tracking-[-.07em]">Made To Be Watched.</h1>
+        <p className="mb-4 font-editorial text-xs">Nos projets</p>
+        <h1 className="font-editorial text-[clamp(2.1rem,8vw,8rem)] font-semibold uppercase leading-[.82] tracking-[-.07em]">Faits pour être regardés.</h1>
       </div>
     </motion.header>
 
-    <h2 className="sr-only">Selected Projects</h2>
+    <h2 className="sr-only">Projets sélectionnés</h2>
 
     <div className="pointer-events-none absolute inset-0 z-[15] hidden md:block" aria-hidden="true"><div className="sticky top-0 h-[100dvh] overflow-hidden lg:h-svh">{guideLines.slice(0, projects.length).map((line) => <ProjectGuideLine key={line.position} progress={scrollYProgress} {...line} />)}</div></div>
 
     <div ref={cardsRef} className="-mt-[30svh] h-0 md:hidden" aria-hidden="true" />
-    {loading ? <div className="relative z-20 flex min-h-[50svh] items-center justify-center font-editorial text-xs md:-mt-[100svh] md:h-[225svh] md:min-h-0 md:pt-[100svh]">LOADING WORK…</div> : <AnimatePresence mode="wait" initial={false}><motion.div key={category} initial={{ y: "25vh" }} animate={{ y: 0 }} exit={{ y: "110vh" }} transition={{ duration: 0.42, ease: [0.4, 0, 1, 1] }} className="relative z-20 space-y-12 px-4 pb-16 pt-0 max-md:!h-auto md:-mt-[25svh] md:space-y-0 md:p-0" style={{ height: galleryHeight }}>{projects.map((project, index) => project.isVideo ? <ScrollVideoCard key={project.id} video={project} className={positions[index % positions.length]} /> : <ScrollProjectCard key={project.id} project={project} className={positions[index % positions.length]} />)}</motion.div></AnimatePresence>}
+    {loading ? <div className="relative z-20 flex min-h-[50svh] items-center justify-center font-editorial text-xs md:-mt-[100svh] md:h-[225svh] md:min-h-0 md:pt-[100svh]">CHARGEMENT DES PROJETS…</div> : <AnimatePresence mode="wait" initial={false}><motion.div key={category} initial={{ y: "25vh" }} animate={{ y: 0 }} exit={{ y: "110vh" }} transition={{ duration: 0.42, ease: [0.4, 0, 1, 1] }} className="relative z-20 space-y-12 px-4 pb-16 pt-0 max-md:!h-auto md:-mt-[25svh] md:space-y-0 md:p-0" style={{ height: galleryHeight }}>{projects.map((project, index) => project.isVideo ? <ScrollVideoCard key={project.id} video={project} className={positions[index % positions.length]} /> : <ScrollProjectCard key={project.id} project={project} className={positions[index % positions.length]} />)}</motion.div></AnimatePresence>}
   </section>;
 }

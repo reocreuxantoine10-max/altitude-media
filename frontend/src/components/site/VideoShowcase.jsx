@@ -39,11 +39,11 @@ export default function VideoShowcase() {
             className="flex items-center gap-2 rounded-full border border-foreground/25 px-3 py-1.5 text-xs leading-none text-foreground/70 transition-colors hover:border-foreground/60 hover:text-foreground">
             
             {soundOn === index ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            {soundOn === index ? "Sound on" : "Sound off"}
+            {soundOn === index ? "Activer le son" : "Couper le son"}
           </button>
         </figcaption>
       </figure>)}
     </div>
-    <p className="mt-10 text-xs leading-relaxed text-foreground/50">Visual quality is reduced for smoother browsing.</p>
+    <p className="mt-10 text-xs leading-relaxed text-foreground/50">La qualité vidéo est réduite pour une navigation plus fluide.</p>
   </div>;
 }

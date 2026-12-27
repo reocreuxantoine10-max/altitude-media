@@ -31,7 +31,7 @@ export default function ScrollVideoCard({ video, className = "" }) {
       </div>
       <div className="pt-3 text-left font-editorial text-xs">
         <h3 className="font-medium leading-tight text-xl">{video.name}</h3>
-        <p className="mt-1 leading-tight text-xs">Commercial</p>
+        <p className="mt-1 leading-tight text-xs">Publicité</p>
       </div>
     </motion.article>
   </div>;

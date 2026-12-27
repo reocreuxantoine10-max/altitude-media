@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import AnimatedMetric from "@/components/site/AnimatedMetric";
 
-const metrics = [["5+", "Years Experience"], ["100+", "Projects Delivered"], ["10", "Clients Who Trust Us"]];
+const metrics = [["5+", "Années d’expérience"], ["100+", "Projets réalisés"], ["10", "Clients nous font confiance"]];
 const VIDEO_START = 0.6;
 
 export default function EditorialHero({ video, children }) {
@@ -84,12 +84,12 @@ export default function EditorialHero({ video, children }) {
       <div ref={heroRef} className="sticky top-0 z-10 flex items-end overflow-hidden bg-surface px-4 pb-6 text-foreground md:px-10" style={{ height: heroHeight }}>
         <h1 className="relative w-full font-editorial text-[10.2vw] font-semibold uppercase leading-[.9] tracking-[-.075em] sm:text-[11.5vw] md:text-[12.4vw]">
           <span className="relative flex items-center justify-center gap-[.08em]">
-            <motion.span className="relative z-20" style={{ x: leftX }}>We</motion.span>
+            <motion.span className="relative z-20" style={{ x: leftX }}>Nous</motion.span>
             <span ref={imageSlotRef} className="h-[.72em] w-[.96em] shrink-0" aria-hidden="true" />
-            <motion.span className="relative z-20" style={{ x: rightX }}>Create</motion.span>
+            <motion.span className="relative z-20" style={{ x: rightX }}>Captons</motion.span>
           </span>
           <span className="flex whitespace-nowrap justify-center">
-            <span className="relative z-20">Attention.</span>
+            <span className="relative z-20">L’attention.</span>
           </span>
         </h1>
         <motion.span className="absolute z-30 block overflow-hidden" style={{ left: imageLeft, top: imageTop, width: imageWidth, height: imageHeight, borderRadius: imageRadius }}>

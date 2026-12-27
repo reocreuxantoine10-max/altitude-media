@@ -10,10 +10,10 @@ export default function ProjectDetail() {
   const { slug } = useParams();
   const { data, loading } = useCms("Project", { slug }, "title", 1);
   const project = data[0];
-  usePageMeta(project?.title || "Project", project?.description || "Altitude Media project case study.");
+  usePageMeta(project?.title || "Projet", project?.description || "Découvrez une réalisation d’Altitude Media.");
 
-  if (loading) return <div className="flex min-h-svh items-center justify-center bg-project font-editorial text-xs uppercase text-background">Loading structure…</div>;
-  if (!project) return <div className="flex min-h-svh items-center justify-center font-editorial text-sm">Project not found</div>;
+  if (loading) return <div className="flex min-h-svh items-center justify-center bg-project font-editorial text-xs uppercase text-background">Chargement du projet…</div>;
+  if (!project) return <div className="flex min-h-svh items-center justify-center font-editorial text-sm">Projet introuvable</div>;
 
   return <>
     <ProjectDetailHero project={project} />

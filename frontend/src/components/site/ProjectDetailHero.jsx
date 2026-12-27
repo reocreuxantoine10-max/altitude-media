@@ -7,11 +7,11 @@ function FactValue({ value }) {
 }
 
 export default function ProjectDetailHero({ project }) {
-  const facts = [["Location", project.location], ["Timeline", project.timeline], ["Investment", project.budget]];
+  const facts = [["Lieu", project.location], ["Durée", project.timeline], ["Budget", project.budget]];
 
   return <header className="sticky top-14 z-0 overflow-hidden bg-surface px-4 text-foreground lg:top-0 md:px-3">
     <div className="flex flex-col py-3">
-      <p className="mb-3 font-editorial text-xs uppercase">{project.category} / {project.location}</p>
+      <p className="mb-3 font-editorial text-xs uppercase">{project.category === "Commercial" ? "Publicité" : project.category} / {project.location}</p>
       <h1 className="max-w-[92vw] font-editorial text-[clamp(2.75rem,8vw,8rem)] font-semibold uppercase leading-[.8] tracking-[-.075em]">{project.title}</h1>
     </div>
     <div className="grid grid-cols-3 border-t border-foreground/30">

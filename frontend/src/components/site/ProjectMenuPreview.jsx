@@ -10,7 +10,7 @@ export default function ProjectMenuPreview({ project, expanded, onNavigate }) {
   return <Link
     to={`/projects/${project.slug}`}
     onClick={onNavigate}
-    aria-label={`View ${project.title}`}
+    aria-label={`Voir le projet ${project.title}`}
     className={`group/project block shrink-0 self-start sidebar-reveal-duration transition-[width] ${expanded ? "w-[212px]" : "w-9"}`}
   >
     <span className="block aspect-[3/4] w-full overflow-hidden rounded">

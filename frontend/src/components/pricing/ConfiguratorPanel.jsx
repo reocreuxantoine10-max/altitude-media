@@ -14,9 +14,9 @@ const VOLUME_TIERS = [
   { min: 5, rate: 0.1 },
 ];
 const tiers = [
-  { id: "none", label: "None", price: 0, note: "You publish on your own." },
-  { id: "classic", label: "Classic", price: 10, note: "Monthly planning and publishing." },
-  { id: "premium", label: "Premium", price: 20, note: "Priority support and reporting." },
+  { id: "none", label: "Aucune", price: 0, note: "Vous publiez vous-même." },
+  { id: "classic", label: "Classique", price: 10, note: "Planification et publication mensuelles." },
+  { id: "premium", label: "Premium", price: 20, note: "Assistance prioritaire et rapports." },
 ];
 
 export default function ConfiguratorPanel() {
@@ -38,36 +38,36 @@ export default function ConfiguratorPanel() {
   const aiSaving = aiContent ? Math.round(subtotal * 0.5) : 0;
   const total = subtotal - aiSaving;
   const lines = [
-    { label: `Videos (${videos} × ${VIDEO_UNIT} €)`, amount: videoAmount },
+    { label: `Vidéos (${videos} × ${VIDEO_UNIT} €)`, amount: videoAmount },
     { label: `Photos (${photos} × ${PHOTO_UNIT} €)`, amount: photoAmount },
     ...(volumeRate ? [{ label: `Volume discount (−${Math.round(volumeRate * 100)} %)`, amount: -volumeSaving }] : []),
-    { label: "Account management", amount: tierPrice },
-    { label: "Travel", amount: TRAVEL },
-    ...(iphone ? [{ label: "Shot on iPhone (−35 %)", amount: -iphoneSaving }] : []),
-    ...(aiContent ? [{ label: "100% AI content (−50 %)", amount: -aiSaving }] : []),
+    { label: "Gestion des réseaux", amount: tierPrice },
+    { label: "Déplacements", amount: TRAVEL },
+    ...(iphone ? [{ label: "Tournage à l’iPhone (−35 %)", amount: -iphoneSaving }] : []),
+    ...(aiContent ? [{ label: "Contenu 100 % généré par IA (−50 %)", amount: -aiSaving }] : []),
   ];
 
   return <div className="border border-foreground/15 bg-background p-4 md:p-10" style={{ contain: "paint" }}>
       <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
         <PriceSummary total={total} lines={lines} />
         <div>
-          <PricingStep index="01" title="Videos">
-            <QuantityRow title="Videos" description="Filmed, edited and delivered ready to publish. Packs of 2." unit={VIDEO_UNIT} value={videos} onChange={setVideos} min={2} step={2} />
+          <PricingStep index="01" title="Vidéos">
+            <QuantityRow title="Vidéos" description="Filmées, montées et prêtes à publier. Par lots de 2." unit={VIDEO_UNIT} value={videos} onChange={setVideos} min={2} step={2} />
           </PricingStep>
           <PricingStep index="02" title="Photos">
-            <QuantityRow title="Photos" description="Shot on set and retouched for every format. Packs of 5." unit={PHOTO_UNIT} value={photos} onChange={setPhotos} min={5} step={5} />
+            <QuantityRow title="Photos" description="Photographiées et retouchées pour tous les formats. Par lots de 5." unit={PHOTO_UNIT} value={photos} onChange={setPhotos} min={5} step={5} />
           </PricingStep>
-          <PricingStep index="03" title="Account management">
+          <PricingStep index="03" title="Gestion des réseaux">
             <TierSelector options={tiers} value={tier} onChange={setTier} />
           </PricingStep>
-          <PricingStep index="04" title="Camera">
-            <ToggleRow title="Shot on iPhone" description="Filmed on a phone instead of our camera rig. Budget drops by 35 %." value={iphone} onChange={(next) => { setIphone(next); if (next) setAiContent(false); }} />
+          <PricingStep index="04" title="Caméra">
+            <ToggleRow title="Tournage à l’iPhone" description="Tournage au téléphone plutôt qu’avec notre caméra. Le budget baisse de 35 %." value={iphone} onChange={(next) => { setIphone(next); if (next) setAiContent(false); }} />
           </PricingStep>
-          <PricingStep index="05" title="Content">
-            <ToggleRow title="100% AI content" description="All visuals generated with AI instead of a shoot. Budget drops by 50 %." value={aiContent} onChange={(next) => { setAiContent(next); if (next) setIphone(false); }} />
+          <PricingStep index="05" title="Contenu">
+            <ToggleRow title="Contenu 100 % généré par IA" description="Visuels créés par IA plutôt qu’issus d’un tournage. Le budget baisse de 50 %." value={aiContent} onChange={(next) => { setAiContent(next); if (next) setIphone(false); }} />
           </PricingStep>
         </div>
       </div>
-      <p className="mt-8 border-t border-foreground/10 pt-5 text-xs leading-relaxed text-foreground/40">Altitude Media · Monthly retainer, no long-term commitment. The more videos and photos you add, the lower the unit price: −10 % from 5 units, −20 % from 10 units.</p>
+      <p className="mt-8 border-t border-foreground/10 pt-5 text-xs leading-relaxed text-foreground/40">Altitude Media · Forfait mensuel sans engagement de longue durée. Plus vous ajoutez de vidéos et de photos, plus le prix unitaire baisse : −10 % dès 5 contenus, −20 % dès 10.</p>
   </div>;
 }

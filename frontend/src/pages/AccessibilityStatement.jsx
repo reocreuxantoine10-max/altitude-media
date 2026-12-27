@@ -1,19 +1,19 @@
 import usePageMeta from "@/hooks/usePageMeta";
 
 const sections = [
-  ["Our commitment", "Altitude Media is committed to providing a website that is accessible to the widest possible audience, including people with disabilities."],
-  ["Accessibility standard", "We aim to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA and continue improving the usability and accessibility of this website."],
-  ["Ongoing improvements", "We regularly review content, navigation, colour contrast, keyboard access, and compatibility with assistive technologies as part of our ongoing accessibility work."],
-  ["Feedback", "If you experience an accessibility barrier while using this website, please contact us through the contact page and describe the issue. We will make reasonable efforts to provide the information or service in an accessible format."],
+  ["Notre engagement", "Altitude Media s’engage à proposer un site accessible au plus grand nombre, y compris aux personnes en situation de handicap."],
+  ["Normes d’accessibilité", "Nous visons la conformité au niveau AA des Règles pour l’accessibilité des contenus Web (WCAG) 2.1 et continuons d’améliorer l’accessibilité et l’ergonomie du site."],
+  ["Améliorations continues", "Nous réexaminons régulièrement les contenus, la navigation, les contrastes, l’utilisation au clavier et la compatibilité avec les technologies d’assistance."],
+  ["Nous contacter", "Si vous rencontrez un obstacle d’accessibilité sur ce site, contactez-nous via la page Contact en décrivant le problème. Nous ferons notre possible pour vous fournir les informations ou le service dans un format accessible."],
 ];
 
 export default function AccessibilityStatement() {
-  usePageMeta("Accessibility Statement", "Read Altitude Media's accessibility commitment.");
+  usePageMeta("Déclaration d’accessibilité", "Découvrez les engagements d’Altitude Media en matière d’accessibilité.");
 
   return <main className="min-h-screen bg-surface text-foreground">
     <header className="flex flex-col gap-6 p-3">
-      <p className="font-editorial text-xs uppercase">Accessibility / Updated July 2026</p>
-      <h1 className="max-w-[12ch] font-editorial text-[clamp(3rem,11.5vw,10rem)] font-semibold uppercase leading-[0.82] tracking-[-0.07em]">Accessibility Statement</h1>
+      <p className="font-editorial text-xs uppercase">Accessibilité / Mise à jour : juillet 2026</p>
+      <h1 className="max-w-[12ch] font-editorial text-[clamp(3rem,11.5vw,10rem)] font-semibold uppercase leading-[0.82] tracking-[-0.07em]">Déclaration d’accessibilité</h1>
     </header>
 
     <article className="px-3 pb-24 md:pb-32">

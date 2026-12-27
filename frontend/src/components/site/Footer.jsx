@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 
 const columns = [
-{ title: "Explore", items: [["Home", "/"], ["Projects", "/projects"], ["Pricing", "/pricing"], ["Contact", "/contact"]] },
-{ title: "Assistance", items: [["Privacy", "/privacy"], ["Terms", "/terms"], ["Accessibility", "/accessibility-statement"]] }];
+{ title: "Découvrir", items: [["Accueil", "/"], ["Projets", "/projects"], ["Tarifs", "/pricing"], ["Contact", "/contact"]] },
+{ title: "Informations", items: [["Confidentialité", "/privacy"], ["Conditions", "/terms"], ["Accessibilité", "/accessibility-statement"]] }];
 
 
 export default function Footer() {
@@ -10,11 +10,11 @@ export default function Footer() {
     <div className="w-full">
       <div className="grid border-b border-foreground/10 md:grid-cols-2 lg:grid-cols-3">
         <div className="py-3 md:col-start-1 md:row-start-1 lg:col-start-auto lg:row-start-auto lg:border-r lg:border-foreground/10 lg:pr-10">
-          <p className="mb-3 text-xs font-medium">Request a Quote</p>
+          <p className="mb-3 text-xs font-medium">Demander un devis</p>
           <Link to="/contact?type=quote" className="group relative flex items-center justify-between overflow-hidden pb-2 text-sm text-foreground/40 transition-colors hover:text-foreground">
             <span className="relative">
-              <span className="transition-opacity duration-200 group-hover:opacity-0">Tell us about your project</span>
-              <span className="absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true"><span className="quote-typewriter">Tell us about your project</span></span>
+              <span className="transition-opacity duration-200 group-hover:opacity-0">Parlez-nous de votre projet</span>
+              <span className="absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100" aria-hidden="true"><span className="quote-typewriter">Parlez-nous de votre projet</span></span>
             </span>
             <span className="transition-colors duration-300" aria-hidden="true">→</span>
             <span className="absolute bottom-0 left-0 h-px w-full bg-foreground/10 transition-transform duration-500 ease-in-out group-hover:translate-x-full" aria-hidden="true" />
@@ -34,8 +34,8 @@ export default function Footer() {
       </div>
 
       <div className="flex items-end justify-between pt-3">
-        <Link to="/" aria-label="Altitude Media home" className="text-base font-bold uppercase leading-none tracking-[-0.05em]">Altitude Media</Link>
-        <span className="text-right text-xs text-foreground/40">Copyright Altitude Media 2026</span>
+        <Link to="/" aria-label="Accueil Altitude Media" className="text-base font-bold uppercase leading-none tracking-[-0.05em]">Altitude Media</Link>
+        <span className="text-right text-xs text-foreground/40">© Altitude Media 2026</span>
       </div>
     </div>
   </footer>;
