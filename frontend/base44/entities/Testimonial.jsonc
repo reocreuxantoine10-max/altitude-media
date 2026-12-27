@@ -1,0 +1,49 @@
+{
+  "name": "Testimonial",
+  "type": "object",
+  "properties": {
+    "testimonial_id": {
+      "type": "string"
+    },
+    "client_name": {
+      "type": "string"
+    },
+    "logo_image": {
+      "type": "string",
+      "format": "file",
+      "description": "Client logo in PNG or JPEG format"
+    },
+    "review_text": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5
+    }
+  },
+  "required": [
+    "testimonial_id",
+    "client_name",
+    "review_text",
+    "rating"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

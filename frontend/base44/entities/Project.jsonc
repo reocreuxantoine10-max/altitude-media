@@ -1,0 +1,79 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Residential",
+        "Commercial",
+        "Renovation"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "timeline": {
+      "type": "string"
+    },
+    "budget": {
+      "type": "string"
+    },
+    "preview_image": {
+      "type": "string"
+    },
+    "image_gallery": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "linked_service_id": {
+      "type": "string"
+    },
+    "testimonial_text": {
+      "type": "string"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "project_id",
+    "slug",
+    "title",
+    "category",
+    "description"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": null,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

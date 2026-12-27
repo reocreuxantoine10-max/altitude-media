@@ -1,0 +1,76 @@
+{
+  "name": "LeadInquiry",
+  "type": "object",
+  "properties": {
+    "inquiry_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Quote",
+        "Contact",
+        "Job"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string"
+    },
+    "cv_url": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reference_id": {
+      "type": "string"
+    },
+    "related_item": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "inquiry_id",
+    "type",
+    "name",
+    "email",
+    "message",
+    "date"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

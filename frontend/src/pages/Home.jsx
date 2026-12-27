@@ -1,59 +1,19 @@
-import React, { useEffect } from 'react';
-import Navbar from '../components/Navbar';
-import Hero from '../components/Hero';
-import VisibilityIntro from '../components/VisibilityIntro';
-import NFCProducts from '../components/NFCProducts';
-import ProductSelector from '../components/ProductSelector';
-import ExplodedPlate from '../components/ExplodedPlate';
-import HowItWorks from '../components/HowItWorks';
-import Levers from '../components/Levers';
-import Process from '../components/Process';
-import Pricing from '../components/Pricing';
-import PriceConfigurator from '../components/PriceConfigurator';
-import FAQ from '../components/FAQ';
-import Contact from '../components/Contact';
-import Footer from '../components/Footer';
-
-const Home = () => {
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const sections = document.querySelectorAll('main > section:not(.mountain-journey)');
-    if (reduced) {
-      sections.forEach((section) => section.classList.add('section-in-view'));
-      return undefined;
-    }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('section-in-view');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div className="relative">
-      <Navbar />
-      <main>
-        <Hero />
-        <VisibilityIntro />
-        <NFCProducts />
-        <ProductSelector />
-        <Pricing />
-        <PriceConfigurator />
-        <ExplodedPlate />
-        <HowItWorks />
-        <Levers />
-        <Process />
-        <FAQ />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
-  );
-};
-
-export default Home;
+import useCms from "@/hooks/useCms"; import usePageMeta from "@/hooks/usePageMeta";
+import SelectedProjectsSection from "@/components/site/SelectedProjectsSection";
+import EditorialHero from "@/components/site/EditorialHero";
+import ConstructionGroupSection from "@/components/site/ConstructionGroupSection";
+import ExpertiseSection from "@/components/site/ExpertiseSection";
+import VideoShowcase from "@/components/site/VideoShowcase";
+import ConfiguratorSection from "@/components/pricing/ConfiguratorSection";
+const HERO_VIDEO="https://base44.app/api/apps/6b302ffa403a03198ef52324/files/mp/public/6b302ffa403a03198ef52324/9151251b87fda756674343c03e9547ea_hero-video.mp4";
+const ABOUT="https://base44.app/api/apps/6b302ffa403a03198ef52324/files/mp/public/6b302ffa403a03198ef52324/1456096bc6dbda09c032294fb362956a_activity-2.png";
+export default function Home(){usePageMeta("We Create Attention.","Video, photography and creative content by Altitude Media.");const {data:services=[]}=useCms("Service",null,"title",6);const {data:projects=[]}=useCms("Project",{featured:true},"-created_date",4);return <>
+<EditorialHero video={HERO_VIDEO}>
+  <ConstructionGroupSection image={ABOUT}/>
+</EditorialHero>
+<div className="relative z-20">
+<ExpertiseSection services={services}><VideoShowcase/></ExpertiseSection>
+<ConfiguratorSection label="Pricing" title="Pay for what you need." intro="Set your videos, your photos and the level of account management. The estimate is per month and follows as you scroll."/>
+<SelectedProjectsSection/>
+</div>
+</>;}
