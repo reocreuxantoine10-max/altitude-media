@@ -40,7 +40,7 @@ export default function ConfiguratorPanel() {
   const lines = [
     { label: `Vidéos (${videos} × ${VIDEO_UNIT} €)`, amount: videoAmount },
     { label: `Photos (${photos} × ${PHOTO_UNIT} €)`, amount: photoAmount },
-    ...(volumeRate ? [{ label: `Volume discount (−${Math.round(volumeRate * 100)} %)`, amount: -volumeSaving }] : []),
+    ...(volumeRate ? [{ label: `Remise sur volume (−${Math.round(volumeRate * 100)} %)`, amount: -volumeSaving }] : []),
     { label: "Gestion des réseaux", amount: tierPrice },
     { label: "Déplacements", amount: TRAVEL },
     ...(iphone ? [{ label: "Tournage à l’iPhone (−35 %)", amount: -iphoneSaving }] : []),
