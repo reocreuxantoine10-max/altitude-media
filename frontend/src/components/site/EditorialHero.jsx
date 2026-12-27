@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import AnimatedMetric from "@/components/site/AnimatedMetric";
 
@@ -63,20 +62,34 @@ export default function EditorialHero({ video, children }) {
     const element = videoRef.current;
     if (!element) return;
     const touch = window.matchMedia("(pointer: coarse)").matches;
-    if (touch) element.play().catch(() => {});
+    let active = touch || window.scrollY > 8;
+    const start = () => {
+      if (!active || document.visibilityState !== "visible") return;
+      element.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    };
     const syncPlayback = () => {
-      const started = touch || window.scrollY > 8;
-      if (started) {
-        if (element.paused) element.play().catch(() => {});
+      active = touch || window.scrollY > 8;
+      if (active) {
+        start();
       } else {
         element.pause();
         if (Math.abs(element.currentTime - VIDEO_START) > 0.1) element.currentTime = VIDEO_START;
+        setPlaying(false);
       }
-      setPlaying(started);
     };
     syncPlayback();
+    element.addEventListener("loadeddata", start);
+    element.addEventListener("canplay", start);
+    window.addEventListener("pageshow", start);
+    document.addEventListener("visibilitychange", start);
     window.addEventListener("scroll", syncPlayback, { passive: true });
-    return () => window.removeEventListener("scroll", syncPlayback);
+    return () => {
+      window.removeEventListener("scroll", syncPlayback);
+      window.removeEventListener("pageshow", start);
+      document.removeEventListener("visibilitychange", start);
+      element.removeEventListener("loadeddata", start);
+      element.removeEventListener("canplay", start);
+    };
   }, [video]);
 
   return <div className="relative bg-surface">
@@ -94,7 +107,7 @@ export default function EditorialHero({ video, children }) {
         </h1>
         <motion.span className="absolute z-30 block overflow-hidden" style={{ left: imageLeft, top: imageTop, width: imageWidth, height: imageHeight, borderRadius: imageRadius }}>
           <motion.span className="block h-full w-full" style={{ scale: imageScale }}>
-            <video ref={videoRef} src={video} muted loop playsInline preload="auto" disablePictureInPicture style={{ filter: playing ? "none" : "grayscale(1)", transition: "filter 700ms ease-out" }} className="pointer-events-none h-full w-full object-cover" />
+            <video ref={videoRef} src={video} muted loop playsInline webkit-playsinline="true" preload="metadata" disablePictureInPicture style={{ filter: playing ? "none" : "grayscale(1)", transition: "filter 700ms ease-out" }} className="pointer-events-none h-full w-full object-cover" />
           </motion.span>
         </motion.span>
       </div>

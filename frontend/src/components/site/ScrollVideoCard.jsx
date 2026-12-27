@@ -8,12 +8,27 @@ export default function ScrollVideoCard({ video, className = "" }) {
   useEffect(() => {
     const element = videoRef.current;
     if (!element) return;
+    let isVisible = false;
+    const start = () => {
+      if (isVisible && document.visibilityState === "visible") element.play().catch(() => {});
+    };
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && document.visibilityState === "visible") element.play().catch(() => {});
-      else element.pause();
+      isVisible = entry.isIntersecting;
+      if (isVisible) {
+        element.load();
+        start();
+      } else element.pause();
     }, { threshold: 0.15, rootMargin: "120px 0px" });
     observer.observe(element);
-    return () => observer.disconnect();
+    element.addEventListener("loadeddata", start);
+    document.addEventListener("visibilitychange", start);
+    window.addEventListener("pageshow", start);
+    return () => {
+      observer.disconnect();
+      element.removeEventListener("loadeddata", start);
+      document.removeEventListener("visibilitychange", start);
+      window.removeEventListener("pageshow", start);
+    };
   }, [video.src]);
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -36,6 +51,7 @@ export default function ScrollVideoCard({ video, className = "" }) {
           loop
           autoPlay
           playsInline
+          webkit-playsinline="true"
           preload="metadata"
           disablePictureInPicture
           className="h-full w-full object-cover"

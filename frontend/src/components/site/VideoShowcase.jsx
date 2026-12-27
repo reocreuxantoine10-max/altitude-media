@@ -7,14 +7,34 @@ export default function VideoShowcase() {
   const videoRefs = useRef([]);
 
   useEffect(() => {
+    const start = (element) => {
+      if (!element.dataset.visible || document.visibilityState !== "visible") return;
+      element.play().catch(() => {});
+    };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
-        if (isIntersecting && document.visibilityState === "visible") target.play().catch(() => {});
-        else target.pause();
+        target.dataset.visible = String(isIntersecting);
+        if (isIntersecting) {
+          target.load();
+          start(target);
+        } else target.pause();
       });
     }, { threshold: 0.2, rootMargin: "100px 0px" });
-    videoRefs.current.forEach((element) => element && observer.observe(element));
-    return () => observer.disconnect();
+    const videosInView = videoRefs.current.filter(Boolean);
+    videosInView.forEach((element) => {
+      element.addEventListener("loadeddata", startLoaded);
+      observer.observe(element);
+    });
+    function startLoaded(event) { start(event.currentTarget); }
+    const resume = () => videosInView.forEach(start);
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("pageshow", resume);
+    return () => {
+      observer.disconnect();
+      videosInView.forEach((element) => element.removeEventListener("loadeddata", startLoaded));
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("pageshow", resume);
+    };
   }, []);
 
   const toggleSound = (index) => {
@@ -36,6 +56,7 @@ export default function VideoShowcase() {
             loop
             autoPlay
             playsInline
+            webkit-playsinline="true"
             preload="metadata"
             disablePictureInPicture
             className="block aspect-[9/16] w-full object-cover" />
