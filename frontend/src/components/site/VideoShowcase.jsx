@@ -1,10 +1,21 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { showcaseVideos as videos } from "@/data/showcaseVideos";
 
 export default function VideoShowcase() {
   const [soundOn, setSoundOn] = useState(null);
   const videoRefs = useRef([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting && document.visibilityState === "visible") target.play().catch(() => {});
+        else target.pause();
+      });
+    }, { threshold: 0.2, rootMargin: "100px 0px" });
+    videoRefs.current.forEach((element) => element && observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 
   const toggleSound = (index) => {
     const next = soundOn === index ? null : index;

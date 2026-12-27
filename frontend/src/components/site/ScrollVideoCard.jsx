@@ -1,9 +1,20 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 export default function ScrollVideoCard({ video, className = "" }) {
   const cardRef = useRef(null);
   const articleRef = useRef(null);
+  const videoRef = useRef(null);
+  useEffect(() => {
+    const element = videoRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && document.visibilityState === "visible") element.play().catch(() => {});
+      else element.pause();
+    }, { threshold: 0.15, rootMargin: "120px 0px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [video.src]);
   const { scrollYProgress } = useScroll({
     target: cardRef,
     offset: ["start start", "end start"]
@@ -19,6 +30,7 @@ export default function ScrollVideoCard({ video, className = "" }) {
     <motion.article ref={articleRef} style={{ scale, transformOrigin: "top center" }} className="max-md:!transform-none md:sticky md:top-0">
       <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[5px] bg-foreground/10">
         <video
+          ref={videoRef}
           src={video.src}
           muted
           loop
