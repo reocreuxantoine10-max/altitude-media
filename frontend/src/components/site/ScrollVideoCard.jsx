@@ -15,7 +15,6 @@ export default function ScrollVideoCard({ video, className = "" }) {
     const observer = new IntersectionObserver(([entry]) => {
       isVisible = entry.isIntersecting;
       if (isVisible) {
-        element.load();
         start();
       } else element.pause();
     }, { threshold: 0.15, rootMargin: "120px 0px" });
@@ -43,10 +42,11 @@ export default function ScrollVideoCard({ video, className = "" }) {
 
   return <div ref={cardRef} className={`${className} md:h-[150svh]`}>
     <motion.article ref={articleRef} style={{ scale, transformOrigin: "top center" }} className="max-md:!transform-none md:sticky md:top-0">
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[5px] bg-foreground/10">
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[20px] bg-foreground/10">
         <video
           ref={videoRef}
           src={video.src}
+          poster={video.poster}
           muted
           loop
           autoPlay

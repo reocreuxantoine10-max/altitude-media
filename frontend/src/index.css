@@ -159,3 +159,58 @@
 .sidebar-reveal-duration {
   transition-duration: 420ms;
 }
+
+/* Display type: French capitals carry accents, so lines need room; tracking eases as size drops. */
+main h1, main h2 {
+  line-height: 0.98 !important;
+  letter-spacing: -0.055em !important;
+}
+@media (max-width: 767px) {
+  main h1, main h2 {
+    line-height: 1.02 !important;
+    letter-spacing: -0.045em !important;
+  }
+}
+
+/* Feedback lands on press, instantly, and eases back on release. */
+.pressable {
+  transition: scale 0.35s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.2s ease;
+}
+.pressable:active {
+  scale: 0.96;
+  transition-duration: 0.08s;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid hsl(var(--electric));
+  outline-offset: 3px;
+}
+
+/* Floating chrome: content scrolls under it. */
+.material {
+  background: hsl(var(--background) / 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* The curve of the earth, seen from altitude. */
+.horizon::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: max(190vw, 1200px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: hsl(var(--project-background));
+  box-shadow: 0 -1px 0 rgb(190 210 255 / 0.9), 0 -6px 28px rgb(120 160 255 / 0.55), 0 -40px 140px hsl(var(--electric) / 0.45), inset 0 14px 50px hsl(var(--electric) / 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pressable:active { scale: 1; opacity: 0.7; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .material { background: hsl(var(--background)); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

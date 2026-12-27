@@ -16,7 +16,7 @@ export default function ProjectDetailHero({ project }) {
     </div>
     <div className="grid grid-cols-3 border-t border-foreground/30">
       {facts.map(([label, value], index) => <div key={label} className={`py-3 ${index ? "border-l border-foreground/30 pl-3" : ""}`}>
-        <p className="mb-2 font-editorial uppercase text-foreground/50 text-xs">{label}</p>
+        <p className="mb-2 font-editorial uppercase text-foreground/60 text-xs">{label}</p>
         <FactValue value={value} />
       </div>)}
     </div>

@@ -13,7 +13,7 @@ export default function AccessibilityStatement() {
   return <main className="min-h-screen bg-surface text-foreground">
     <header className="flex flex-col gap-6 p-3">
       <p className="font-editorial text-xs uppercase">Accessibilité / Mise à jour : juillet 2026</p>
-      <h1 className="max-w-[12ch] font-editorial text-[clamp(3rem,11.5vw,10rem)] font-semibold uppercase leading-[0.82] tracking-[-0.07em]">Déclaration d’accessibilité</h1>
+      <h1 className="max-w-[12ch] font-editorial text-[clamp(2.2rem,10.4vw,10rem)] font-semibold uppercase leading-[0.82] tracking-[-0.07em]">Déclaration d’accessibilité</h1>
     </header>
 
     <article className="px-3 pb-24 md:pb-32">

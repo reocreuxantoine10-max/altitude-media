@@ -8,14 +8,7 @@ export default function PageTransition() {
   const reduceMotion = useReducedMotion();
   const isHome = location.pathname === "/";
 
-  const enterTransition = {
-    x: { duration: 0.528, ease: "linear", times: [0, 0.318, 1] },
-    scale: { delay: 0.168, duration: 0.36, ease: "linear" },
-  };
-  const exitTransition = {
-    x: { delay: 0.168, duration: 0.36, ease: "linear" },
-    scale: { duration: 0.168, ease: "linear" },
-  };
+  const smooth = { duration: 0.6, ease: [0.32, 0.72, 0, 1] };
 
   return <div className="grid min-w-0 overflow-x-clip bg-project">
     <AnimatePresence initial={false} mode="sync">
@@ -23,9 +16,9 @@ export default function PageTransition() {
         key={location.pathname}
         data-page-transition
         className={`min-w-0 origin-top-right bg-background will-change-transform [grid-area:1/1] ${isHome ? "" : "max-lg:pt-14"}`}
-        initial={reduceMotion ? { x: 0, scale: 1 } : { x: "calc(-100% - 12px)", scale: 0.7 }}
-        animate={reduceMotion ? { x: 0, scale: 1 } : { x: ["calc(-100% - 12px)", "calc(-70% - 12px)", "0%"], scale: 1, transition: enterTransition }}
-        exit={reduceMotion ? { x: 0, scale: 1 } : { x: "calc(70% + 12px)", scale: 0.7, transition: exitTransition }}
+        initial={reduceMotion ? { opacity: 0 } : { x: "-100%", scale: 0.92 }}
+        animate={reduceMotion ? { opacity: 1 } : { x: "0%", scale: 1, transition: smooth }}
+        exit={reduceMotion ? { opacity: 0 } : { x: "30%", scale: 0.92, transition: smooth }}
       >
         <main>{outlet}</main>
         <Footer/>

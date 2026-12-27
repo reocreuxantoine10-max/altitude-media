@@ -13,7 +13,7 @@ export default function TestimonialRow({ testimonial, isActive, onActivate, onMo
     </div>
 
     <button type="button" onClick={onToggle} aria-expanded={isActive} className="grid min-h-16 w-full grid-cols-[auto_1fr_auto] items-center gap-3 py-2 text-left lg:hidden">
-      <span className="text-xl font-medium leading-none">{score(testimonial.rating)}<span className="text-sm text-foreground/40">/5</span></span>
+      <span className="text-xl font-medium leading-none">{score(testimonial.rating)}<span className="text-sm text-foreground/60">/5</span></span>
       <span className="text-sm leading-tight">{testimonial.client_name}</span>
       <span className="flex h-9 w-9 items-center justify-center rounded-full border border-foreground/60" aria-hidden="true"><Plus className={`h-4 w-4 transition-transform duration-300 ${isActive ? "rotate-45" : "rotate-0"}`} strokeWidth={1.5} /></span>
     </button>

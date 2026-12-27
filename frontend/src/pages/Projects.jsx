@@ -41,7 +41,7 @@ export default function Projects() {
   };
 
   return <section ref={sectionRef} className="relative bg-project text-background">
-    <div className="sticky inset-x-0 top-16 z-40 h-0 md:pointer-events-none md:absolute md:bottom-6 md:top-0 md:h-auto md:py-0">
+    <div className="absolute inset-x-0 top-3 z-40 h-0 md:pointer-events-none md:absolute md:bottom-6 md:top-0 md:h-auto md:py-0">
       <div className="flex justify-center md:sticky md:top-[calc(100svh-4rem)]"><ProjectFilters active={category} onChange={handleCategoryChange} /></div>
     </div>
 

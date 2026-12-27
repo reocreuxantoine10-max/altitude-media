@@ -5,9 +5,10 @@ import ConstructionGroupSection from "@/components/site/ConstructionGroupSection
 import ExpertiseSection from "@/components/site/ExpertiseSection";
 import VideoShowcase from "@/components/site/VideoShowcase";
 import ConfiguratorSection from "@/components/pricing/ConfiguratorSection";
-const HERO_VIDEO="https://base44.app/api/apps/6b302ffa403a03198ef52324/files/mp/public/6b302ffa403a03198ef52324/9151251b87fda756674343c03e9547ea_hero-video.mp4";
+const HERO_VIDEO="/videos/hero.mp4";
+const HERO_POSTER="/videos/hero.jpg";
 export default function Home(){usePageMeta("Nous captons l’attention.","Vidéo, photographie et création de contenu par Altitude Media.");const {data:services=[]}=useCms("Service",null,"title",6);const {data:projects=[]}=useCms("Project",{featured:true},"-created_date",4);return <>
-<EditorialHero video={HERO_VIDEO}>
+<EditorialHero video={HERO_VIDEO} poster={HERO_POSTER}>
   <ConstructionGroupSection />
 </EditorialHero>
 <div className="relative z-20">
