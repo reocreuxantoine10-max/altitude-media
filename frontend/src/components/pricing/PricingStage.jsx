@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
-const RADIANS_PER_PIXEL = 0.009;
+// Dragging left brings the next video forward.
+const PLACES_PER_PIXEL = -1 / 130;
 
 export default function PricingStage({ config, label, className = "" }) {
   const wrapRef = useRef(null);
@@ -62,7 +63,7 @@ export default function PricingStage({ config, label, className = "" }) {
   const onPointerMove = (event) => {
     const previous = samples.current.at(-1);
     if (!previous) return;
-    sceneRef.current?.drag((event.clientX - previous.x) * RADIANS_PER_PIXEL);
+    sceneRef.current?.drag((event.clientX - previous.x) * PLACES_PER_PIXEL);
     samples.current = [...samples.current.slice(-4), { x: event.clientX, t: event.timeStamp }];
   };
   const onPointerEnd = (event) => {
@@ -71,7 +72,7 @@ export default function PricingStage({ config, label, className = "" }) {
     if (!first) return;
     // A pause before letting go means the visitor placed it: no throw.
     const thrown = event.timeStamp - last.t < 80 && last.t > first.t;
-    sceneRef.current?.release(thrown ? ((last.x - first.x) / (last.t - first.t)) * 1000 * RADIANS_PER_PIXEL : 0);
+    sceneRef.current?.release(thrown ? ((last.x - first.x) / (last.t - first.t)) * 1000 * PLACES_PER_PIXEL : 0);
     samples.current = [];
   };
 
@@ -87,6 +88,6 @@ export default function PricingStage({ config, label, className = "" }) {
     onPointerCancel={onPointerEnd}
     className={`relative cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing ${className}`}
   >
-    <canvas ref={canvasRef} className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${status === "ready" ? "opacity-100" : "opacity-0"}`} />
+    <canvas ref={canvasRef} className={`absolute inset-0 h-full w-full [mask-image:linear-gradient(#000_86%,transparent)] transition-opacity duration-700 ${status === "ready" ? "opacity-100" : "opacity-0"}`} />
   </div>;
 }

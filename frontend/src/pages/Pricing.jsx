@@ -11,7 +11,7 @@ export default function Pricing() {
         <p className="text-right text-foreground/60">Vidéo : 80 € / unité<br />Photo : 15 € / unité</p>
       </div>
       <h1 className="mt-6 max-w-[18ch] text-[clamp(2.6rem,9vw,8rem)] font-bold uppercase leading-[.82] tracking-[-0.075em]">Payez selon vos besoins.</h1>
-      <p className="mt-4 max-w-md text-sm leading-relaxed text-foreground/60">Choisissez vos vidéos, vos photos et le niveau de gestion de vos réseaux. L’estimation mensuelle évolue avec vos choix.</p>
+      <p className="mt-4 max-w-md text-sm leading-relaxed text-foreground/60">Dites-nous combien de vidéos et de photos il vous faut chaque mois. Le prix se met à jour tout de suite.</p>
     </header>
 
     <ConfiguratorSection />

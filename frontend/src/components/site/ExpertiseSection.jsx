@@ -6,7 +6,7 @@ const additions = {
 
 export default function ExpertiseSection({ services, children }) {
   return <section className="bg-complexity px-4 py-12 font-editorial text-foreground md:px-10 md:py-20">
-    <h2 className="mb-10 max-w-xs text-3xl font-semibold leading-[.88] tracking-[-.06em] max-md:hidden">Des contenus à la hauteur de vos ambitions</h2>
+    <h2 className="mb-10 max-w-xs text-3xl font-semibold leading-[.88] tracking-[-.06em] max-md:hidden">Nos vidéos</h2>
     {children}
     {services.length > 0 && <div className="mt-12 max-md:hidden">
       {[...services].sort((a, b) => b.service_id.localeCompare(a.service_id)).map((service, index) => <article key={service.id} className="grid border-t border-foreground/10 pb-[30px] pt-5 md:grid-cols-[max-content_minmax(0,1fr)_50%]">

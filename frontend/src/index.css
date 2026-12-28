@@ -40,7 +40,7 @@
     --surface: 220 30% 97%;
     --editorial-stone: 220 8% 60%;
     --complexity-background: 220 30% 98%;
-    --project-background: 0 0% 4%;
+    --project-background: 0 0% 0%;
     --logo-overlay: 0 0% 0%;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -88,7 +88,7 @@
     --surface: 220 30% 12%;
     --editorial-stone: 220 8% 40%;
     --complexity-background: 220 30% 10%;
-    --project-background: 0 0% 4%;
+    --project-background: 0 0% 0%;
     --logo-overlay: 0 0% 0%;
   }
 }
@@ -193,18 +193,34 @@ main h1, main h2 {
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
-/* The curve of the earth, seen from altitude. */
+/* The curve of the earth, seen from altitude: a thin lit edge on true black, brightest at its top. */
 .horizon::before {
   content: "";
   position: absolute;
   left: 50%;
-  top: 62%;
-  width: max(190vw, 1200px);
+  --size: max(230vw, 1500px);
+  /* The planet edge sits 6% of the box below its top: this puts it at 62% of the section. */
+  top: calc(62% - var(--size) * 0.06);
+  width: var(--size);
   aspect-ratio: 1;
   translate: -50% 0;
-  border-radius: 50%;
-  background: hsl(var(--project-background));
-  box-shadow: 0 -1px 0 rgb(190 210 255 / 0.9), 0 -6px 28px rgb(120 160 255 / 0.55), 0 -40px 140px hsl(var(--electric) / 0.45), inset 0 14px 50px hsl(var(--electric) / 0.3);
+  background: radial-gradient(closest-side,
+    #000 87.9%, #e8efff 88%, #8fb0ff 88.12%, #3f6bff 88.4%,
+    rgb(38 82 255 / 0.72) 88.9%, rgb(32 70 240 / 0.42) 90.2%, rgb(22 52 200 / 0.2) 92.6%, rgb(12 30 140 / 0.07) 95.8%, transparent 99%);
+  -webkit-mask-image: radial-gradient(30% 22% at 50% 7%, #000 25%, rgb(0 0 0 / 0.55) 60%, transparent 100%);
+  mask-image: radial-gradient(30% 22% at 50% 7%, #000 25%, rgb(0 0 0 / 0.55) 60%, transparent 100%);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .horizon::before {
+      animation: horizon-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
+}
+@keyframes horizon-rise {
+  from { transform: translateY(5%); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
